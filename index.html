@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astra &amp; Sophia — Kozmik Almanak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-obsidian: #0b0c10;
+            --bg-surface: #11131a;
+            --bg-elevated: #161922;
+            --border-gold: rgba(229, 200, 140, 0.14);
+            --border-gold-strong: rgba(229, 200, 140, 0.34);
+            --champagne: #e5c88c;
+            --champagne-soft: rgba(229, 200, 140, 0.11);
+            --offwhite: #f3efe6;
+            --alabaster: #9ca3af;
+            --sage-bg: rgba(110, 178, 145, 0.13);
+            --sage-border: rgba(120, 194, 158, 0.42);
+            --sage-text: #9ae0be;
+            --crystal-blue: #7dd3fc;
+            --ambient-glow: radial-gradient(circle at 50% 0%, rgba(229, 200, 140, 0.055) 0%, rgba(11, 12, 16, 0) 68%);
+        }
+
+        body.bg-theme-golden_spiral {
+            --ambient-glow: radial-gradient(circle at 80% 10%, rgba(229, 185, 105, 0.11) 0%, rgba(180, 130, 60, 0.04) 40%, rgba(11, 12, 16, 0) 75%);
+        }
+
+        body.bg-theme-astrolabe {
+            --ambient-glow: radial-gradient(circle at 20% 12%, rgba(125, 211, 252, 0.09) 0%, rgba(229, 200, 140, 0.05) 42%, rgba(11, 12, 16, 0) 75%);
+        }
+
+        body.bg-theme-nebula {
+            --ambient-glow: radial-gradient(circle at 50% 8%, rgba(168, 132, 224, 0.11) 0%, rgba(229, 180, 140, 0.04) 45%, rgba(11, 12, 16, 0) 78%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            min-height: 100%;
+            background-color: var(--bg-obsidian);
+            color: var(--offwhite);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-image: var(--ambient-glow);
+            background-attachment: fixed;
+            transition: background-image 0.6s ease;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', Georgia, serif;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Serene Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0c10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(229, 200, 140, 0.22);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(229, 200, 140, 0.42);
+        }
+
+        /* Editorial Card */
+        .almanac-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 24px 26px;
+            transition: border-color 0.3s ease, background-color 0.35s ease;
+        }
+
+        .almanac-card.sealed-flash {
+            background-color: var(--sage-bg);
+            border-color: var(--sage-border);
+        }
+
+        .eyebrow-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--champagne);
+        }
+
+        .section-heading {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 19px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            color: var(--offwhite);
+            line-height: 1.35;
+        }
+
+        /* Buttons & Pills */
+        .pill-btn {
+            border: 1px solid var(--border-gold);
+            background-color: rgba(255, 255, 255, 0.02);
+            color: var(--alabaster);
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--border-gold-strong);
+            color: var(--offwhite);
+            background-color: rgba(229, 200, 140, 0.06);
+        }
+
+        .pill-btn.active {
+            border-color: var(--champagne);
+            background-color: var(--champagne-soft);
+            color: var(--champagne);
+            font-weight: 500;
+        }
+
+        .btn-primary-gold {
+            background-color: var(--champagne);
+            color: #0b0c10;
+            border: 1px solid var(--champagne);
+            border-radius: 12px;
+            padding: 9px 18px;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.12s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary-gold:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary-gold:active {
+            transform: scale(0.985);
+        }
+
+        .btn-sealed-state {
+            background-color: var(--sage-bg);
+            color: var(--sage-text);
+            border: 1px solid var(--sage-border);
+            border-radius: 12px;
+            padding: 9px 16px;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .editorial-input {
+            background-color: rgba(11, 12, 16, 0.65);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 9px 13px;
+            font-size: 13px;
+            color: var(--offwhite);
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .editorial-input:focus {
+            border-color: var(--champagne);
+        }
+
+        .editorial-input::placeholder {
+            color: rgba(156, 163, 175, 0.55);
+        }
+
+        /* Sealed Micro-step Item */
+        .micro-step-row {
+            background-color: rgba(11, 12, 16, 0.45);
+            border: 1px solid var(--border-gold);
+            border-radius: 13px;
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .micro-step-row.is-sealed {
+            background-color: var(--sage-bg);
+            border-color: var(--sage-border);
+        }
+
+        .seal-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 1px solid rgba(229, 200, 140, 0.4);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+            color: transparent;
+            transition: all 0.25s ease;
+        }
+
+        .micro-step-row.is-sealed .seal-checkbox {
+            background-color: rgba(120, 194, 158, 0.24);
+            border-color: var(--sage-border);
+            color: var(--sage-text);
+        }
+
+        /* Concentric Sükûnet Orb */
+        .calm-orb-shell {
+            position: relative;
+            width: 176px;
+            height: 176px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 6px auto;
+        }
+
+        .calm-ring-outer {
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            border: 1px solid rgba(229, 200, 140, 0.2);
+            transition: transform 4s ease-in-out, border-color 1s ease;
+        }
+
+        .calm-ring-mid {
+            position: absolute;
+            inset: 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(229, 200, 140, 0.32);
+            background: radial-gradient(circle, rgba(229, 200, 140, 0.08) 0%, rgba(229, 200, 140, 0.01) 70%);
+            transition: transform 4s ease-in-out, background 1s ease;
+        }
+
+        .calm-ring-inner {
+            position: relative;
+            z-index: 2;
+            width: 112px;
+            height: 112px;
+            border-radius: 999px;
+            background-color: #0e1016;
+            border: 1px solid rgba(229, 200, 140, 0.28);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
+        }
+
+        .orb-inhale .calm-ring-outer {
+            transform: scale(1.09);
+            border-color: rgba(229, 200, 140, 0.48);
+        }
+        .orb-inhale .calm-ring-mid {
+            transform: scale(1.12);
+        }
+        .orb-hold .calm-ring-outer {
+            transform: scale(1.09);
+            border-color: rgba(120, 194, 158, 0.45);
+        }
+        .orb-hold .calm-ring-mid {
+            transform: scale(1.12);
+        }
+        .orb-exhale .calm-ring-outer {
+            transform: scale(0.95);
+            border-color: rgba(229, 200, 140, 0.18);
+        }
+        .orb-exhale .calm-ring-mid {
+            transform: scale(0.94);
+        }
+
+        /* Goblet transition */
+        .goblet-btn {
+            background: rgba(11, 12, 16, 0.45);
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            border-radius: 14px;
+            padding: 10px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .goblet-btn:hover {
+            border-color: rgba(125, 211, 252, 0.45);
+            transform: translateY(-1px);
+        }
+        .goblet-btn.filled {
+            background: rgba(125, 211, 252, 0.11);
+            border-color: rgba(125, 211, 252, 0.5);
+        }
+
+        /* Mic pulse */
+        .mic-listening {
+            border-color: rgba(244, 114, 182, 0.65) !important;
+            background-color: rgba(244, 114, 182, 0.12) !important;
+            color: #fbcfe8 !important;
+        }
+    </style>
+</head>
+<body class="selection:bg-amber-200/20 selection:text-amber-100">
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-[#e5c88c]/40 bg-[#11131a]/95 px-4 py-3 text-xs text-[#f3efe6] shadow-2xl backdrop-blur-md"></div>
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 border-b border-[#e5c88c]/15 bg-[#0b0c10]/90 backdrop-blur-md">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+            <!-- Brand & Date -->
+            <div>
+                <div class="font-cinzel text-lg font-medium tracking-[0.14em] text-[#f3efe6] sm:text-xl">
+                    <span class="text-[#e5c88c]">✦</span> ASTRA &amp; SOPHIA
+                </div>
+                <div id="header-date-line" class="font-editorial text-sm italic text-[#9ca3af]">
+                    Kozmik Almanak • 14 Aralık 2026 Pazartesi
+                </div>
+            </div>
+
+            <!-- Center Tab Switcher -->
+            <nav class="flex items-center rounded-2xl border border-[#e5c88c]/15 bg-[#11131a] p-1">
+                <button type="button" id="nav-today" onclick="switchMainTab('today')" class="pill-btn active !border-transparent !rounded-xl px-3.5 py-2 text-xs sm:text-[13px]">
+                    🪐 Bugün
+                </button>
+                <button type="button" id="nav-growth" onclick="switchMainTab('growth')" class="pill-btn !border-transparent !rounded-xl px-3.5 py-2 text-xs sm:text-[13px]">
+                    ✨ Dil &amp; Gelişim
+                </button>
+                <button type="button" id="nav-collection" onclick="switchMainTab('collection')" class="pill-btn !border-transparent !rounded-xl px-3.5 py-2 text-xs sm:text-[13px]">
+                    📖 Koleksiyon
+                </button>
+            </nav>
+
+            <!-- Right Stardust & Focus Reset -->
+            <div class="flex items-center gap-2.5">
+                <div class="inline-flex items-center gap-1.5 rounded-xl border border-[#e5c88c]/20 bg-[#11131a] px-3.5 py-2 text-xs font-medium text-[#e5c88c]">
+                    <span>✦</span>
+                    <span id="stardust-display">0</span>
+                    <span class="text-[#9ca3af] font-normal">Toz</span>
+                </div>
+                <button type="button" onclick="openScrollBreakerModal()" class="rounded-xl border border-[#e5c88c]/30 bg-[#161922] px-3.5 py-2 text-xs font-medium text-[#e5c88c] transition hover:border-[#e5c88c]/55 hover:bg-[#1c202c]">
+                    🌀 Dikkat Sıfırla
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="mx-auto max-w-5xl px-5 py-8 pb-20">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: BUGÜN                                              -->
+        <!-- ========================================================= -->
+        <section id="tab-today" class="space-y-6">
+
+            <!-- ROW 1: KUZEY YILDIZI & KOZMİK SU İKSİRİ -->
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <!-- Left: Kuzey Yıldızı -->
+                <div id="north-star-card" class="almanac-card flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="eyebrow-label">✦ KUZEY YILDIZI</span>
+                            <span id="north-star-badge" class="text-[11px] text-[#9ca3af]">Günün Ana Niyeti</span>
+                        </div>
+                        <h2 class="section-heading">Bugünün Pusulası</h2>
+                        <p class="font-editorial text-[16px] italic text-[#9ca3af]">
+                            “Zihin dağıldığında yönünü buraya çevir; bugün tamamlandığında sana iç huzuru verecek tek odak nedir?”
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-1">
+                        <input id="north-star-input" type="text" oninput="handleNorthStarInput()" class="editorial-input w-full" placeholder="Bugünün tek ana niyetini yaz...">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-[11px] text-[#9ca3af]">Mühürlendiğinde +10 ✦</span>
+                            <button type="button" id="north-star-seal-btn" onclick="toggleNorthStarSeal()" class="pill-btn">
+                                <span>✦</span>
+                                <span>Niyeti Mühürle</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Kozmik Su İksiri (5 x 470 ml) -->
+                <div id="hydration-card" class="almanac-card flex flex-col justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="eyebrow-label !text-[#7dd3fc]">💧 KOZMİK SU İKSİRİ</span>
+                            <span id="hydration-ml-label" class="text-xs font-medium text-[#7dd3fc]">0 / 2350 ml</span>
+                        </div>
+                        <h2 class="section-heading !text-[#7dd3fc]">Kristal Kadeh Ritüeli</h2>
+                        <p class="font-editorial text-[15.5px] italic text-[#9ca3af]">
+                            Her kadeh 470 ml berraklık taşır. Günlük hedef: 5 kadeh (2.35 L).
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-5 gap-2.5 pt-1" id="goblets-grid">
+                        <!-- 5 Goblets rendered via JS -->
+                    </div>
+
+                    <div class="flex items-center justify-between text-[11px] text-[#9ca3af]">
+                        <span id="hydration-status-text">Kadehlere dokunarak doldur</span>
+                        <span class="text-[#7dd3fc]/80">+3 ✦ / kadeh</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 2: DERİN AKIŞ • ODAK BÜYÜSÜ -->
+            <div id="focus-card" class="almanac-card space-y-6">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <div class="eyebrow-label">⏳ DERİN AKIŞ • ODAK BÜYÜSÜ</div>
+                        <h2 class="section-heading mt-1">Gezegen Arketipi &amp; Zaman Sayacı</h2>
+                    </div>
+                    <div class="font-editorial text-sm italic text-[#9ca3af]">
+                        Her mühürlenen dakika +1 ✦ Yıldız Tozu kazandırır
+                    </div>
+                </div>
+
+                <!-- 6 Planetary Archetypes -->
+                <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6" id="planet-selector-grid">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Duration Presets & Timer Center -->
+                <div class="rounded-2xl border border-[#e5c88c]/12 bg-[#0b0c10]/55 px-5 py-7 text-center">
+                    <div class="mb-5 flex flex-wrap items-center justify-center gap-2" id="duration-presets-row">
+                        <!-- 15, 25, 30, 45, 60 dk -->
+                    </div>
+
+                    <div id="focus-timer-display" class="font-cinzel text-5xl font-normal tracking-[0.08em] text-[#e5c88c] sm:text-6xl">
+                        25:00
+                    </div>
+
+                    <div class="mx-auto mt-4 max-w-md">
+                        <input id="focus-note-input" type="text" class="editorial-input w-full text-center" placeholder="Bu oturumun niyeti veya konusu (isteğe bağlı)...">
+                    </div>
+
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                        <button type="button" id="focus-start-btn" onclick="toggleFocusTimer()" class="btn-primary-gold px-6 py-2.5">
+                            ▶ Başlat
+                        </button>
+                        <button type="button" onclick="resetFocusTimer()" class="pill-btn px-4 py-2.5">
+                            ↺ Sıfırla
+                        </button>
+                        <button type="button" onclick="sealFocusSession()" class="pill-btn !border-[#e5c88c]/40 !text-[#e5c88c] px-4 py-2.5">
+                            ✦ Mühürle &amp; Tamamla
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 3: MİKRO ADIMLAR & BUGÜNÜN ZAMAN İZLERİ -->
+            <div class="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
+
+                <!-- Left: Mikro Adımlar -->
+                <div class="almanac-card space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="eyebrow-label">⚖️ MİKRO ADIMLAR</div>
+                            <h2 class="section-heading mt-1">Düşük Sürtünmeli Küçük Başlangıçlar</h2>
+                        </div>
+                        <span class="text-[11px] text-[#9ca3af] whitespace-nowrap">+5 ✦ / tik</span>
+                    </div>
+
+                    <!-- Low-Focus Quick Chips -->
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] text-[#9ca3af]">Odak dağıldığında veya ekran döngüsünü kırmak için tek tıkla ekle:</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="quickAddMicroStep('📵 Ekranı kapatıp telefonu ters çevir / uzağa koy (2 dk)')" class="pill-btn !py-1.5 !px-2.5 !text-[11px]">
+                                📵 Ekranı kapat &amp; telefonu ters bırak
+                            </button>
+                            <button type="button" onclick="quickAddMicroStep('⏱️ 5 dakika kuralı: sadece tek bir küçük satır başlat')" class="pill-btn !py-1.5 !px-2.5 !text-[11px]">
+                                ⏱️ 5 dk kuralı: tek satır başlat
+                            </button>
+                            <button type="button" onclick="quickAddMicroStep('🌬️ Bildirimleri sessize al & 3 derin nefesle masaya otur')" class="pill-btn !py-1.5 !px-2.5 !text-[11px]">
+                                🌬️ Bildirimleri sustur &amp; otur
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Custom Micro-Step Input -->
+                    <div class="flex gap-2">
+                        <input id="micro-step-input" type="text" onkeydown="if(event.key==='Enter') addMicroStepFromInput()" class="editorial-input flex-1" placeholder="Başlaması kolay 2 dakikalık bir adım...">
+                        <button type="button" onclick="addMicroStepFromInput()" class="btn-primary-gold px-4">+ Ekle</button>
+                    </div>
+
+                    <!-- Micro-Steps List -->
+                    <div id="micro-steps-list" class="space-y-2 pt-1"></div>
+                </div>
+
+                <!-- Right: Bugünün Zaman İzleri -->
+                <div class="almanac-card space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="eyebrow-label">🕰️ BUGÜNÜN ZAMAN İZLERİ</div>
+                            <h2 class="section-heading mt-1">Saatlik Kozmik Akış</h2>
+                        </div>
+                        <span id="timeline-total-badge" class="text-[11px] text-[#e5c88c] whitespace-nowrap">0 kayıt</span>
+                    </div>
+
+                    <!-- Manual Event Entry Form -->
+                    <div class="rounded-2xl border border-[#e5c88c]/14 bg-[#0b0c10]/50 p-3 space-y-2.5">
+                        <div class="text-[11px] text-[#9ca3af]">Gün içindeki etkinliklerini manuel olarak zaman çizelgene işle:</div>
+                        <div class="grid grid-cols-1 gap-2 sm:grid-cols-12">
+                            <input id="manual-event-time" type="time" class="editorial-input sm:col-span-4" aria-label="Etkinlik Saati">
+                            <select id="manual-event-planet" class="editorial-input sm:col-span-8" aria-label="Alan Seçimi">
+                                <option value="mercury">☿ Merkür • Ders</option>
+                                <option value="mars">♂ Mars • Spor</option>
+                                <option value="moon">☽ Ay • Araştırma (Sophia / Substack)</option>
+                                <option value="venus">♀ Venüs • Dil</option>
+                                <option value="saturn">♄ Satürn • Sosyal Medya</option>
+                                <option value="uranus">♅ Uranüs • Full Stack</option>
+                                <option value="calm">🧘 Sükûnet &amp; Dinlenme</option>
+                            </select>
+                        </div>
+                        <div class="flex gap-2">
+                            <input id="manual-event-title" type="text" onkeydown="if(event.key==='Enter') addManualTimelineEvent()" class="editorial-input flex-1" placeholder="Etkinlik adı (örn: Kütüphane etüdü, 40 dk yürüyüş)...">
+                            <button type="button" onclick="addManualTimelineEvent()" class="btn-primary-gold px-4 whitespace-nowrap">+ Ekle</button>
+                        </div>
+                    </div>
+
+                    <!-- Full Downward-Extending Timeline List -->
+                    <div id="today-timeline-list" class="space-y-2.5 pt-1"></div>
+                </div>
+            </div>
+
+            <!-- ROW 4: SÜKÛNET ODASI & GÜNÜN SÖZÜ -->
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+                <!-- Left: Sükûnet Odası -->
+                <div id="calm-room-card" class="almanac-card flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="eyebrow-label">🧘 SÜKÛNET ODASI</div>
+                            <h2 class="section-heading mt-1">Zihin Durultma Çemberi</h2>
+                        </div>
+                        <div class="flex gap-1" id="calm-duration-pills">
+                            <!-- 5, 10, 15, 20 dk -->
+                        </div>
+                    </div>
+
+                    <div id="calm-orb-wrapper" class="calm-orb-shell">
+                        <div class="calm-ring-outer"></div>
+                        <div class="calm-ring-mid"></div>
+                        <div class="calm-ring-inner">
+                            <div id="calm-phase-text" class="font-editorial text-[14px] italic text-[#e5c88c]">Sükûnete Hazır</div>
+                            <div id="calm-timer-display" class="font-cinzel mt-1 text-xl text-[#f3efe6]">15:00</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-2.5">
+                        <button type="button" id="calm-toggle-btn" onclick="toggleCalmTimer()" class="btn-primary-gold px-5">
+                            ▶ Başlat
+                        </button>
+                        <button type="button" onclick="resetCalmTimer()" class="pill-btn px-4">
+                            ↺ Sıfırla
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Günün Sözü -->
+                <div class="almanac-card flex flex-col justify-between gap-5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="eyebrow-label">✦ GÜNÜN SÖZÜ</div>
+                            <h2 id="daily-quote-theme" class="font-editorial mt-1 text-xl italic font-normal text-[#e5c88c]">
+                                Sessiz Özgüven &amp; Yeniden Başlamak
+                            </h2>
+                        </div>
+                        <button type="button" onclick="cycleDailyQuote()" class="pill-btn !px-3 !py-1.5 text-xs" title="Yeni bir söz çek">
+                            ↻ Yenile
+                        </button>
+                    </div>
+
+                    <blockquote class="my-auto rounded-2xl border border-[#e5c88c]/12 bg-[#0b0c10]/45 px-5 py-6">
+                        <p id="daily-quote-text" class="font-editorial text-[21px] italic font-normal leading-relaxed text-[#f3efe6]">
+                            “Gürültüye ihtiyaç duymayan bir kararlılık vardır; her sabah yeniden başlamaya cesaret eden zihin, kendi kaderinin mimarıdır.”
+                        </p>
+                        <footer id="daily-quote-author" class="mt-3 text-xs tracking-wider text-[#9ca3af]">
+                            — Astra &amp; Sophia Tefekkür Defteri
+                        </footer>
+                    </blockquote>
+
+                    <div class="text-[11px] text-[#9ca3af]">
+                        Her gün yeni bir tefekkür cümlesiyle tazelenir.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: DİL & GELİŞİM (SOONPIERA & 14-DAY ANALYTICS)       -->
+        <!-- ========================================================= -->
+        <section id="tab-growth" class="hidden space-y-6">
+
+            <!-- Soonpiera • Kelime & Sahne Atölyesi -->
+            <div class="almanac-card space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <div class="eyebrow-label">♀ VENÜS • SOONPIERA ATÖLYESİ</div>
+                        <h2 class="section-heading mt-1">Soonpiera • Kelime &amp; Sahne Atölyesi</h2>
+                        <p class="font-editorial text-[16px] italic text-[#9ca3af]">
+                            İngilizce düşüncelerini yaz veya sesle anlat; yapay zekâ cümlelerini nazikçe incelesin ve tarihli arşivine kaydetsin.
+                        </p>
+                    </div>
+                    <span class="rounded-xl border border-[#e5c88c]/20 bg-[#0b0c10]/60 px-3 py-1.5 text-[11px] text-[#e5c88c]">
+                        +10 ✦ / kayıt
+                    </span>
+                </div>
+
+                <!-- Writing & Voice Input -->
+                <div class="space-y-3">
+                    <textarea id="soonpiera-textarea" rows="3" class="editorial-input w-full resize-y leading-relaxed" placeholder="Write a scene, a reflection, or your thoughts in English... (e.g., Today I decided to restart my routine with calm confidence.)"></textarea>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="soonpiera-mic-btn" onclick="toggleSoonpieraMic()" class="pill-btn">
+                                <span>🎙️</span>
+                                <span id="soonpiera-mic-label">Sesli Konuş</span>
+                            </button>
+                            <button type="button" id="soonpiera-ai-btn" onclick="runSoonpieraAiCheck()" class="pill-btn !border-[#e5c88c]/35 !text-[#e5c88c]">
+                                <span>✨</span>
+                                <span>Yapay Zekâ ile Düzelt</span>
+                            </button>
+                        </div>
+
+                        <button type="button" onclick="saveSoonpieraEntry()" class="btn-primary-gold">
+                            ✦ Günlüğe Mühürle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Correction Result Panel -->
+                <div id="soonpiera-ai-panel" class="hidden rounded-2xl border border-[#e5c88c]/25 bg-[#0b0c10]/70 p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="eyebrow-label">✨ Soonpiera Dil Rehberi Analizi</span>
+                        <button type="button" onclick="applySoonpieraCorrection()" class="btn-sealed-state !py-1.5 !px-3 !text-xs">
+                            ✓ Düzeltmeyi Uygula
+                        </button>
+                    </div>
+                    <div>
+                        <div class="text-[11px] text-[#9ca3af]">Doğal &amp; Akıcı Öneri:</div>
+                        <p id="soonpiera-corrected-text" class="font-editorial mt-0.5 text-lg italic text-[#f3efe6]"></p>
+                    </div>
+                    <div id="soonpiera-explanation-text" class="text-xs text-[#9ca3af] leading-relaxed"></div>
+                </div>
+
+                <!-- Dated Soonpiera Entries -->
+                <div class="space-y-2.5 pt-2">
+                    <div class="eyebrow-label">📜 Tarihli Soonpiera Kayıtların</div>
+                    <div id="soonpiera-entries-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <!-- 14-Day Starry Chart + Compact 6-Planet Distribution -->
+            <div class="grid grid-cols-1 items-start gap-6 md:grid-cols-12">
+                <!-- Left 7 Cols: 14-Day Starry Line Chart -->
+                <div class="almanac-card space-y-4 md:col-span-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="eyebrow-label">✦ 14 GÜNLÜK YILDIZ HARİTASI</div>
+                            <h3 class="section-heading mt-1">Günlük Odak Süresi Akışı</h3>
+                        </div>
+                        <span id="chart-hover-readout" class="text-xs text-[#e5c88c]">Son 14 Gün</span>
+                    </div>
+
+                    <div id="starry-chart-box" class="rounded-2xl border border-[#e5c88c]/12 bg-[#0b0c10]/55 p-4"></div>
+                </div>
+
+                <!-- Right 5 Cols: Compact Stacked 6-Planet Distribution -->
+                <div class="almanac-card space-y-4 md:col-span-5">
+                    <div>
+                        <div class="eyebrow-label">🪐 GEZEGEN DAĞILIMI</div>
+                        <h3 class="section-heading mt-1">6 Alanın Zaman İzi</h3>
+                    </div>
+
+                    <div id="compact-planet-list" class="divide-y divide-[#e5c88c]/10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: KOLEKSİYON                                         -->
+        <!-- ========================================================= -->
+        <section id="tab-collection" class="hidden space-y-6">
+
+            <!-- Section A: Yıldız Çarşısı -->
+            <div class="almanac-card space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                        <div class="eyebrow-label">🌌 YILDIZ ÇARŞISI</div>
+                        <h2 class="section-heading mt-1">MÜHÜRLÜ KOZMİK ARKA PLANLAR</h2>
+                    </div>
+                    <p class="font-editorial text-sm italic text-[#9ca3af]">
+                        Her mühür yalnızca kilidi açıldığında gerçek formunu gösterir.
+                    </p>
+                </div>
+
+                <div id="bazaar-backgrounds-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+            </div>
+
+            <!-- Section B: Düşünce Defteri -->
+            <div class="almanac-card space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                        <div class="eyebrow-label">📖 DÜŞÜNCE DEFTERİ</div>
+                        <h2 class="section-heading mt-1">FİLOZOF &amp; GÖKBİLİMCİ KARTLARI</h2>
+                    </div>
+                    <div id="philosopher-progress-label" class="font-cinzel text-xs tracking-wider text-[#e5c88c]">
+                        1 / 10 KART AÇILDI
+                    </div>
+                </div>
+
+                <div id="philosopher-cards-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: DİKKAT SIFIRLAMA (3 BİLİMSEL PROTOKOL)              -->
+    <!-- ========================================================= -->
+    <div id="scroll-breaker-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+        <div class="w-full max-w-lg rounded-3xl border border-[#e5c88c]/25 bg-[#11131a] p-6 shadow-2xl space-y-5">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <div class="eyebrow-label">🌀 DİKKAT &amp; ZİHİN SIFIRLAMA</div>
+                    <h3 class="section-heading mt-1">Odak Sıfırlama Protokolü</h3>
+                    <p class="font-editorial text-sm italic text-[#9ca3af]">
+                        Ekran yorgunluğunu ve dağınıklığı azaltmak için üç protokolden birini seç:
+                    </p>
+                </div>
+                <button type="button" onclick="closeScrollBreakerModal()" class="pill-btn !px-3 !py-1.5">✕</button>
+            </div>
+
+            <!-- Protocol Selection List -->
+            <div id="protocol-choice-list" class="space-y-2.5">
+                <button type="button" onclick="startScrollProtocol(0)" class="w-full rounded-2xl border border-[#e5c88c]/18 bg-[#0b0c10]/65 p-4 text-left transition hover:border-[#e5c88c]/45">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-[#f3efe6]">🫁 Fizyolojik İç Çekiş</span>
+                        <span class="text-xs text-[#e5c88c]">90 sn • +5 ✦</span>
+                    </div>
+                    <p class="mt-1 text-xs text-[#9ca3af]">
+                        Burundan çift nefes alış ve uzun verişle otonom sinir sistemini hızla parasempatik moda geçirerek zihni yatıştırır.
+                    </p>
+                </button>
+
+                <button type="button" onclick="startScrollProtocol(1)" class="w-full rounded-2xl border border-[#e5c88c]/18 bg-[#0b0c10]/65 p-4 text-left transition hover:border-[#e5c88c]/45">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-[#f3efe6]">👁️ Panoramik Görüş &amp; 20-20-20 Göz Sıfırlaması</span>
+                        <span class="text-xs text-[#e5c88c]">60 sn • +5 ✦</span>
+                    </div>
+                    <p class="mt-1 text-xs text-[#9ca3af]">
+                        Yakın ekran odaklanmasının yarattığı zihinsel yorgunluğu 6 metre uzağa ve çevresel görüşe bakarak çözer.
+                    </p>
+                </button>
+
+                <button type="button" onclick="startScrollProtocol(2)" class="w-full rounded-2xl border border-[#e5c88c]/18 bg-[#0b0c10]/65 p-4 text-left transition hover:border-[#e5c88c]/45">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-[#f3efe6]">⚓ 5-4-3-2-1 Duyusal Topraklama</span>
+                        <span class="text-xs text-[#e5c88c]">75 sn • +5 ✦</span>
+                    </div>
+                    <p class="mt-1 text-xs text-[#9ca3af]">
+                        Pasif tüketim otomatizminden çıkarıp fiziksel çevredeki duyulara odaklanarak dikkat kontrolünü geri kazandırır.
+                    </p>
+                </button>
+            </div>
+
+            <!-- Active Protocol Timer View -->
+            <div id="protocol-active-box" class="hidden rounded-2xl border border-[#e5c88c]/25 bg-[#0b0c10]/75 p-5 text-center space-y-4">
+                <div id="protocol-active-title" class="eyebrow-label">🫁 Fizyolojik İç Çekiş</div>
+                <div id="protocol-active-timer" class="font-cinzel text-4xl text-[#e5c88c]">01:30</div>
+                <p id="protocol-active-cue" class="font-editorial text-lg italic text-[#f3efe6]">
+                    Burundan derin bir nefes al, hemen ardından küçük bir ek nefes daha çek ve ağızdan yavaşça bırak...
+                </p>
+                <div class="flex justify-center gap-2.5 pt-1">
+                    <button type="button" onclick="backToProtocolChoices()" class="pill-btn">← Protokol Değiştir</button>
+                    <button type="button" onclick="completeScrollProtocol()" class="btn-primary-gold">✦ Tamamla (+5 ✦)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. CONSTANTS, PLANETS, QUOTES, MYSTERY BACKGROUNDS & PHILOSOPHERS
+        ===================================================================== */
+        const STORAGE_KEY = 'astra_sophia_night_v1';
+
+        const PLANET_ARCHETYPES = [
+            { id: 'mercury', symbol: '☿', name: 'Merkür', domain: 'Ders', fullLabel: '☿ Merkür • Ders', color: '#e5c88c' },
+            { id: 'mars',    symbol: '♂', name: 'Mars',   domain: 'Spor', fullLabel: '♂ Mars • Spor', color: '#e08a7e' },
+            { id: 'moon',    symbol: '☽', name: 'Ay',     domain: 'Araştırma (Sophia / Substack)', fullLabel: '☽ Ay • Araştırma (Sophia / Substack)', color: '#c4b5fd' },
+            { id: 'venus',   symbol: '♀', name: 'Venüs',  domain: 'Dil', fullLabel: '♀ Venüs • Dil', color: '#f0abfc' },
+            { id: 'saturn',  symbol: '♄', name: 'Satürn', domain: 'Sosyal Medya', fullLabel: '♄ Satürn • Sosyal Medya', color: '#94a3b8' },
+            { id: 'uranus',  symbol: '♅', name: 'Uranüs', domain: 'Full Stack', fullLabel: '♅ Uranüs • Full Stack', color: '#7dd3fc' }
+        ];
+
+        const DAILY_QUOTES = [
+            {
+                theme: 'Sessiz Özgüven & Yeniden Başlamak',
+                text: '“Gürültüye ihtiyaç duymayan bir kararlılık vardır; her sabah yeniden başlamaya cesaret eden zihin, kendi kaderinin mimarıdır.”',
+                author: 'Astra & Sophia Tefekkür Defteri'
+            },
+            {
+                theme: 'Dönüşüm & İçsel İrade',
+                text: '“Dün yarım kalan hiçbir sayfa bugünün kalemini bağlamaz. Kendine duyduğun güven, kusursuz olmaktan değil, her dağıldığında yönünü yeniden seçebilmekten doğar.”',
+                author: 'Stoacı Gece Notları'
+            },
+            {
+                theme: 'Sakin Güç & Odaklanma',
+                text: '“Acele etmeyen ama yönünden de şaşmayan su, en sert kayayı bile sabırla şekillendirir. Bugün yalnızca önündeki tek adımı onurlandır.”',
+                author: 'Kozmik Almanak'
+            },
+            {
+                theme: 'Yeniden Doğuş & Berraklık',
+                text: '“İnsan kendini en çok, dikkatini dağıtan gürültüleri susturup kendi iç sesine sadık kaldığı anlarda tanır.”',
+                author: 'Hypatia’nın İzinde'
+            },
+            {
+                theme: 'Özgüven & Küçük Adımlar',
+                text: '“Büyük değişimler tek bir gösterişli sıçrayışla değil, kimse bakmazken attığın o sessiz ve tutarlı beş dakikalık adımlarla kurulur.”',
+                author: 'Astra & Sophia'
+            },
+            {
+                theme: 'Zihinsel Özgürlük',
+                text: '“Dikkatinin nereye aktığı, hayatının neye dönüşeceğini belirler. Bugün dikkatini kendi hayallerine geri çağır.”',
+                author: 'Simone Weil’den İlhamla'
+            },
+            {
+                theme: 'Kendi Yolunu Çizmek',
+                text: '“Başlamak için her şeyin hazır olmasını bekleyenler hiç yola çıkamaz; yola çıkanlar ise yürürken güçlenir.”',
+                author: 'Mevlânâ & Tefekkür'
+            }
+        ];
+
+        const BAZAAR_THEMES = [
+            {
+                id: 'obsidian',
+                title: 'OBSİDYEN GECE & ŞAMPANYA ALTINI',
+                cost: 0,
+                desc: 'Varsayılan editoryal gece atmosferi.'
+            },
+            {
+                id: 'golden_spiral',
+                title: 'ALTIN ORAN SPİRALİ',
+                cost: 60,
+                desc: 'Doğanın kabuğunda ve galaksilerin kollarında saklı olan 1.618 oranının sessiz dönüşü...'
+            },
+            {
+                id: 'astrolabe',
+                title: 'GÖK KÜRESİ ASTROLABI',
+                cost: 100,
+                desc: 'İskenderiyeli gökbilimcilerin yıldızların yüksekliğini ölçtüğü pirinç meridyen halkaları...'
+            },
+            {
+                id: 'nebula',
+                title: 'YILDIZ TÜLÜ BULUTSUSU',
+                cost: 140,
+                desc: 'Henüz doğmamış yıldızların beşiği olan mor ve kehribar toz bulutlarının nefesi...'
+            }
+        ];
+
+        const PHILOSOPHER_CARDS = [
+            {
+                id: 'hypatia',
+                planet: '☿ MERKÜR',
+                origin: 'İskenderiye • M.S. 370',
+                name: 'HYPATİA',
+                quote: '“Düşünme hakkını koru; çünkü yanlış düşünmek bile hiç düşünmemekten iyidir.”',
+                unlockThresholdMins: 0
+            },
+            {
+                id: 'marcus',
+                planet: '♂ Mars',
+                origin: 'Roma • M.S. 121',
+                name: 'MARCUS AURELİUS',
+                quote: '“Zihninin rengi, üzerinde en sık durduğun düşüncelerin rengine bürünür.”',
+                unlockThresholdMins: 25
+            },
+            {
+                id: 'simone',
+                planet: '♄ Satürn',
+                origin: 'Paris • 1909',
+                name: 'SİMONE WEİL',
+                quote: '“Dikkat, cömertliğin en nadir ve en saf biçimidir.”',
+                unlockThresholdMins: 50
+            },
+            {
+                id: 'turing',
+                planet: '♅ Uranüs',
+                origin: 'Londra • 1912',
+                name: 'ALAN TURİNG',
+                quote: '“Önümüzdeki kısa mesafeyi görebiliriz ama orada yapılması gereken pek çok şey olduğunu fark edebiliriz.”',
+                unlockThresholdMins: 90
+            },
+            {
+                id: 'seneca',
+                planet: '♂ Mars',
+                origin: 'Corduba • M.Ö. 4',
+                name: 'SENECA',
+                quote: '“Zamanımız az değil; asıl mesele çoğunu harcıyor olmamızdır.”',
+                unlockThresholdMins: 130
+            },
+            {
+                id: 'ibnarabi',
+                planet: '☽ Ay',
+                origin: 'Endülüs • 1165',
+                name: 'İBN ARABÎ',
+                quote: '“Sen kendini küçük bir cisim sanırsın, oysa sende en büyük âlem dürülmüştür.”',
+                unlockThresholdMins: 180
+            },
+            {
+                id: 'alhazen',
+                planet: '☿ Merkür',
+                origin: 'Basra • 965',
+                name: 'İBNÜ’L-HEYSEM',
+                quote: '“Hakikati arayan kişi, okuduklarına hemen teslim olmaz; onları akıl ve deney süzgecinden geçirir.”',
+                unlockThresholdMins: 240
+            },
+            {
+                id: 'rilke',
+                planet: '☽ Ay',
+                origin: 'Prag • 1875',
+                name: 'RAİNER MARİA RİLKE',
+                quote: '“Şimdilik soruları yaşa; belki bir gün farkına varmadan cevapların içinde yaşarken bulursun kendini.”',
+                unlockThresholdMins: 300
+            },
+            {
+                id: 'epictetus',
+                planet: '♄ Satürn',
+                origin: 'Hierapolis • M.S. 50',
+                name: 'EPİKTETOS',
+                quote: '“İnsanları sarsan olaylar değil, o olaylara yükledikleri anlamlardır.”',
+                unlockThresholdMins: 360
+            },
+            {
+                id: 'sappho',
+                planet: '♀ Venüs',
+                origin: 'Midilli • M.Ö. 630',
+                name: 'SAPPHO',
+                quote: '“Birileri bizi gelecekte de hatırlayacak diyorum; çünkü incelikle bakılan her an iz bırakır.”',
+                unlockThresholdMins: 420
+            }
+        ];
+
+        const SCROLL_PROTOCOLS = [
+            {
+                title: '🫁 Fizyolojik İç Çekiş (90 sn)',
+                seconds: 90,
+                cues: [
+                    'Burundan iki kademeli derin bir nefes al (önce tam nefes, ardından küçük bir ek nefes)...',
+                    'Ağızdan çok yavaş ve kesintisiz biçimde tüm nefesi bırak...',
+                    'Omuzlarını gevşet; kalp atışının yavaşladığını hisset, tekrar çift nefes al...'
+                ]
+            },
+            {
+                title: '👁️ Panoramik Görüş & 20-20-20 Sıfırlaması (60 sn)',
+                seconds: 60,
+                cues: [
+                    'Bakışını ekrandan ayır ve en az 6 metre uzaktaki bir noktaya çevir...',
+                    'Başını oynatmadan odanın sağ ve sol kenarlarını aynı anda fark et (panoramik görüş)...',
+                    'Göz kapaklarını yumuşat; yakın odak stresinin çözüldüğünü hisset...'
+                ]
+            },
+            {
+                title: '⚓ 5-4-3-2-1 Duyusal Topraklama (75 sn)',
+                seconds: 75,
+                cues: [
+                    'Etrafında gördüğün 5 sakin nesneye adını içinden söyleyerek bak...',
+                    'Dokunabildiğin 4 yüzeyi (masa, kâğıt, kumaş) ve duyduğun 3 sesi fark et...',
+                    'Derin bir nefes al ve şimdi yapacağın tek küçük adımı seç...'
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           2. STATE & BACKWARD-COMPATIBLE LOCALSTORAGE MIGRATION
+        ===================================================================== */
+        function getTodayIso() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function getCurrentTimeHHMM() {
+            const d = new Date();
+            return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        }
+
+        let appState = {
+            stardust: 40,
+            northStar: '',
+            northStarDone: false,
+            hydrationDate: getTodayIso(),
+            gobletsFilled: 0,
+            selectedPlanet: 'mercury',
+            tasks: [
+                { id: 1, text: '📵 Ekranı kapatıp telefonu ters çevir / uzağa koy (2 dk)', done: false },
+                { id: 2, text: '⏱️ 5 dakika kuralı: sadece tek bir küçük satır başlat', done: false },
+                { id: 3, text: '💧 İlk 470 ml kristal kadeh suyunu iç', done: false }
+            ],
+            timeline: [],
+            soonpieraEntries: [],
+            unlockedBgThemes: ['obsidian'],
+            activeBgTheme: 'obsidian',
+            unlockedPhilosopherIds: ['hypatia'],
+            quoteOffset: 0
+        };
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = {
+                        ...appState,
+                        ...parsed
+                    };
+                    if (Array.isArray(parsed.journal) && parsed.journal.length > 0 && (!parsed.soonpieraEntries || parsed.soonpieraEntries.length === 0)) {
+                        appState.soonpieraEntries = parsed.journal.map((j, idx) => ({
+                            id: j.id || Date.now() - idx,
+                            dateLabel: j.stamp || getTodayIso(),
+                            original: j.original || '',
+                            corrected: j.natural || j.original || ''
+                        }));
+                    }
+                    if (!PLANET_ARCHETYPES.some(p => p.id === appState.selectedPlanet)) {
+                        appState.selectedPlanet = 'mercury';
+                    }
+                    if (appState.hydrationDate !== getTodayIso()) {
+                        appState.hydrationDate = getTodayIso();
+                        appState.gobletsFilled = 0;
+                    }
+                    if (!Array.isArray(appState.unlockedBgThemes) || appState.unlockedBgThemes.length === 0) {
+                        appState.unlockedBgThemes = ['obsidian'];
+                    }
+                    if (!Array.isArray(appState.unlockedPhilosopherIds) || appState.unlockedPhilosopherIds.length === 0) {
+                        appState.unlockedPhilosopherIds = ['hypatia'];
+                    }
+                }
+            } catch (err) {
+                console.warn('Storage fallback active:', err);
+            }
+            checkPhilosopherUnlocks(false);
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                console.warn('Could not persist state:', err);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        let toastTimeout = null;
+        function showToast(message) {
+            const el = document.getElementById('toast-banner');
+            if (!el) return;
+            el.textContent = message;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        function addStardust(pts, reason) {
+            appState.stardust = (Number(appState.stardust) || 0) + pts;
+            saveAppState();
+            document.getElementById('stardust-display').textContent = appState.stardust;
+            if (reason) {
+                showToast(`✦ +${pts} Toz — ${reason}`);
+            }
+        }
+
+        function applyAmbientBackground(themeId) {
+            document.body.classList.remove(
+                'bg-theme-obsidian',
+                'bg-theme-golden_spiral',
+                'bg-theme-astrolabe',
+                'bg-theme-nebula'
+            );
+            document.body.classList.add(`bg-theme-${themeId || 'obsidian'}`);
+            appState.activeBgTheme = themeId || 'obsidian';
+            saveAppState();
+        }
+
+        /* =====================================================================
+           3. NAVIGATION & HEADER
+        ===================================================================== */
+        function switchMainTab(tabName) {
+            ['today', 'growth', 'collection'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+                document.getElementById(`nav-${t}`).classList.toggle('active', t === tabName);
+            });
+            if (tabName === 'growth') {
+                renderSoonpieraEntries();
+                renderStarryChart();
+                renderCompactPlanetDistribution();
+            } else if (tabName === 'collection') {
+                renderBazaarBackgrounds();
+                renderPhilosopherCards();
+            }
+        }
+
+        function initHeaderDate() {
+            const now = new Date();
+            const formatted = now.toLocaleDateString('tr-TR', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                weekday: 'long'
+            });
+            document.getElementById('header-date-line').textContent = `Kozmik Almanak • ${formatted}`;
+            document.getElementById('stardust-display').textContent = appState.stardust;
+        }
+
+        /* =====================================================================
+           4. TAB 1: KUZEY YILDIZI & 5 x 470 ML KOZMİK SU İKSİRİ
+        ===================================================================== */
+        function renderNorthStar() {
+            const input = document.getElementById('north-star-input');
+            const btn = document.getElementById('north-star-seal-btn');
+            const card = document.getElementById('north-star-card');
+            const badge = document.getElementById('north-star-badge');
+
+            input.value = appState.northStar || '';
+            if (appState.northStarDone) {
+                btn.className = 'btn-sealed-state';
+                btn.innerHTML = '<span>✓</span><span>Mühürlendi</span>';
+                card.classList.add('sealed-flash');
+                badge.textContent = '✦ Tamamlandı';
+                badge.classList.add('text-[#9ae0be]');
+            } else {
+                btn.className = 'pill-btn';
+                btn.innerHTML = '<span>✦</span><span>Niyeti Mühürle</span>';
+                card.classList.remove('sealed-flash');
+                badge.textContent = 'Günün Ana Niyeti';
+                badge.classList.remove('text-[#9ae0be]');
+            }
+        }
+
+        function handleNorthStarInput() {
+            appState.northStar = document.getElementById('north-star-input').value;
+            saveAppState();
+        }
+
+        function toggleNorthStarSeal() {
+            const val = document.getElementById('north-star-input').value.trim();
+            if (!val) {
+                showToast('Önce günün ana niyetini yazmalısın.');
+                return;
+            }
+            appState.northStar = val;
+            appState.northStarDone = !appState.northStarDone;
+            saveAppState();
+            renderNorthStar();
+            if (appState.northStarDone) {
+                addStardust(10, 'Kuzey Yıldızı mühürlendi');
+            }
+        }
+
+        function renderHydrationGoblets() {
+            if (appState.hydrationDate !== getTodayIso()) {
+                appState.hydrationDate = getTodayIso();
+                appState.gobletsFilled = 0;
+                saveAppState();
+            }
+
+            const count = Math.max(0, Math.min(5, Number(appState.gobletsFilled) || 0));
+            const totalMl = count * 470;
+            document.getElementById('hydration-ml-label').textContent = `${totalMl} / 2350 ml`;
+            document.getElementById('hydration-status-text').textContent =
+                count === 5 ? '✦ Günlük 2.35 L iksir tamamlandı' : `${count} / 5 kristal kadeh içildi`;
+
+            const grid = document.getElementById('goblets-grid');
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                const isFilled = i <= count;
+                html += `
+                    <button type="button" onclick="toggleGoblet(${i})" class="goblet-btn ${isFilled ? 'filled' : ''}" title="Kadeh ${i} (470 ml)">
+                        <svg width="26" height="32" viewBox="0 0 28 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 3H22L20.2 14.5C19.6 18.2 16.8 20.5 14 20.5C11.2 20.5 8.4 18.2 7.8 14.5L6 3Z"
+                                  fill="${isFilled ? 'rgba(125, 211, 252, 0.36)' : 'rgba(125, 211, 252, 0.04)'}"
+                                  stroke="${isFilled ? '#7dd3fc' : 'rgba(125, 211, 252, 0.4)'}"
+                                  stroke-width="1.4"/>
+                            <path d="M14 20.5V29.5M9.5 30.5H18.5"
+                                  stroke="${isFilled ? '#7dd3fc' : 'rgba(125, 211, 252, 0.4)'}"
+                                  stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                        <span class="text-[10.5px] ${isFilled ? 'text-[#7dd3fc] font-medium' : 'text-[#9ca3af]'}">470 ml</span>
+                    </button>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function toggleGoblet(index) {
+            const prev = appState.gobletsFilled || 0;
+            const next = prev === index ? index - 1 : index;
+            appState.gobletsFilled = next;
+            saveAppState();
+            renderHydrationGoblets();
+            if (next > prev) {
+                const diff = next - prev;
+                const bonus = next === 5 ? 15 : 0;
+                addStardust(diff * 3 + bonus, next === 5 ? '5/5 Kristal Kadeh tamamlandı!' : `${next * 470} ml iksir içildi`);
+            }
+        }
+
+        /* =====================================================================
+           5. TAB 1: DERİN AKIŞ • ODAK BÜYÜSÜ
+        ===================================================================== */
+        let focusPresetMins = 25;
+        let focusRemainingMs = 25 * 60 * 1000;
+        let focusEndTime = null;
+        let focusInterval = null;
+
+        function renderPlanetSelector() {
+            const grid = document.getElementById('planet-selector-grid');
+            grid.innerHTML = PLANET_ARCHETYPES.map(p => {
+                const isSelected = appState.selectedPlanet === p.id;
+                return `
+                    <button type="button" onclick="selectFocusPlanet('${p.id}')"
+                        class="rounded-xl border px-3 py-2.5 text-left transition ${
+                            isSelected
+                                ? 'border-[#e5c88c] bg-[#e5c88c]/12 text-[#f3efe6]'
+                                : 'border-[#e5c88c]/14 bg-[#0b0c10]/45 text-[#9ca3af] hover:border-[#e5c88c]/35 hover:text-[#f3efe6]'
+                        }">
+                        <div class="text-xs font-medium text-[#e5c88c]">${p.symbol} ${p.name}</div>
+                        <div class="mt-0.5 truncate text-[11px]">${p.domain}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectFocusPlanet(planetId) {
+            appState.selectedPlanet = planetId;
+            saveAppState();
+            renderPlanetSelector();
+        }
+
+        function renderDurationPresets() {
+            const row = document.getElementById('duration-presets-row');
+            const presets = [15, 25, 30, 45, 60];
+            row.innerHTML = presets.map(m => `
+                <button type="button" onclick="setFocusDuration(${m})" class="pill-btn ${focusPresetMins === m ? 'active' : ''}">
+                    ${m} dk
+                </button>
+            `).join('');
+        }
+
+        function setFocusDuration(mins) {
+            pauseFocusTimer();
+            focusPresetMins = mins;
+            focusRemainingMs = mins * 60 * 1000;
+            renderDurationPresets();
+            updateFocusTimerDisplay();
+        }
+
+        function formatMsToMMSS(ms) {
+            const totalSec = Math.max(0, Math.ceil(ms / 1000));
+            const m = Math.floor(totalSec / 60);
+            const s = totalSec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function updateFocusTimerDisplay() {
+            document.getElementById('focus-timer-display').textContent = formatMsToMMSS(focusRemainingMs);
+        }
+
+        function toggleFocusTimer() {
+            if (focusEndTime !== null) {
+                pauseFocusTimer();
+            } else {
+                if (focusRemainingMs <= 0) {
+                    focusRemainingMs = focusPresetMins * 60 * 1000;
+                }
+                focusEndTime = Date.now() + focusRemainingMs;
+                document.getElementById('focus-start-btn').innerHTML = '⏸ Duraklat';
+                focusInterval = setInterval(() => {
+                    const left = focusEndTime - Date.now();
+                    if (left <= 0) {
+                        focusRemainingMs = 0;
+                        updateFocusTimerDisplay();
+                        sealFocusSession(true);
+                    } else {
+                        focusRemainingMs = left;
+                        updateFocusTimerDisplay();
+                    }
+                }, 250);
+            }
+        }
+
+        function pauseFocusTimer() {
+            if (focusEndTime !== null) {
+                focusRemainingMs = Math.max(0, focusEndTime - Date.now());
+                focusEndTime = null;
+            }
+            clearInterval(focusInterval);
+            focusInterval = null;
+            const btn = document.getElementById('focus-start-btn');
+            if (btn) btn.innerHTML = '▶ Başlat';
+        }
+
+        function resetFocusTimer() {
+            pauseFocusTimer();
+            focusRemainingMs = focusPresetMins * 60 * 1000;
+            updateFocusTimerDisplay();
+        }
+
+        function sealFocusSession(autoCompleted = false) {
+            const elapsedMs = (focusPresetMins * 60 * 1000) - focusRemainingMs;
+            const loggedMins = autoCompleted
+                ? focusPresetMins
+                : Math.max(5, Math.round(elapsedMs / 60000) || focusPresetMins);
+
+            pauseFocusTimer();
+
+            const planet = PLANET_ARCHETYPES.find(p => p.id === appState.selectedPlanet) || PLANET_ARCHETYPES[0];
+            const noteInput = document.getElementById('focus-note-input');
+            const customTitle = noteInput.value.trim();
+
+            appState.timeline.unshift({
+                id: Date.now(),
+                dateKey: getTodayIso(),
+                time: getCurrentTimeHHMM(),
+                planet: planet.id,
+                title: customTitle || `${planet.name} • ${planet.domain} Oturumu`,
+                mins: loggedMins
+            });
+
+            noteInput.value = '';
+            focusRemainingMs = focusPresetMins * 60 * 1000;
+            updateFocusTimerDisplay();
+
+            const focusCard = document.getElementById('focus-card');
+            focusCard.classList.add('sealed-flash');
+            setTimeout(() => focusCard.classList.remove('sealed-flash'), 1400);
+
+            checkPhilosopherUnlocks(true);
+            saveAppState();
+            renderTodayTimeline();
+            addStardust(loggedMins, `${loggedMins} dk odak mühürlendi`);
+        }
+
+        /* =====================================================================
+           6. TAB 1: MİKRO ADIMLAR & BUGÜNÜN ZAMAN İZLERİ
+        ===================================================================== */
+        function renderMicroSteps() {
+            const list = document.getElementById('micro-steps-list');
+            if (!appState.tasks || appState.tasks.length === 0) {
+                list.innerHTML = `<div class="rounded-xl border border-[#e5c88c]/10 bg-[#0b0c10]/35 px-4 py-4 text-center text-xs text-[#9ca3af]">Henüz mikro adım yok. Yukarıdan 2 dakikalık kolay bir adım ekleyebilirsin.</div>`;
+                return;
+            }
+
+            list.innerHTML = appState.tasks.map(t => `
+                <div class="micro-step-row ${t.done ? 'is-sealed' : ''}">
+                    <button type="button" onclick="toggleMicroStep(${t.id})" class="flex flex-1 items-center gap-3 text-left">
+                        <span class="seal-checkbox">✓</span>
+                        <span class="text-[13px] ${t.done ? 'line-through text-[#9ae0be]/85' : 'text-[#f3efe6]'}">
+                            ${escapeHtml(t.text)}
+                        </span>
+                    </button>
+                    <button type="button" onclick="deleteMicroStep(${t.id})" class="px-1.5 text-xs text-[#9ca3af] hover:text-[#f3efe6]" title="Sil">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function addMicroStepFromInput() {
+            const input = document.getElementById('micro-step-input');
+            const text = input.value.trim();
+            if (!text) return;
+            appState.tasks.unshift({ id: Date.now(), text, done: false });
+            input.value = '';
+            saveAppState();
+            renderMicroSteps();
+        }
+
+        function quickAddMicroStep(text) {
+            appState.tasks.unshift({ id: Date.now(), text, done: false });
+            saveAppState();
+            renderMicroSteps();
+            showToast('✦ Mikro adım eklendi');
+        }
+
+        function toggleMicroStep(id) {
+            const target = appState.tasks.find(t => t.id === id);
+            if (!target) return;
+            target.done = !target.done;
+            saveAppState();
+            renderMicroSteps();
+            if (target.done) {
+                addStardust(5, 'Mikro adım mühürlendi');
+            }
+        }
+
+        function deleteMicroStep(id) {
+            appState.tasks = appState.tasks.filter(t => t.id !== id);
+            saveAppState();
+            renderMicroSteps();
+        }
+
+        function addManualTimelineEvent() {
+            const timeInput = document.getElementById('manual-event-time');
+            const planetSelect = document.getElementById('manual-event-planet');
+            const titleInput = document.getElementById('manual-event-title');
+
+            const title = titleInput.value.trim();
+            if (!title) {
+                showToast('Lütfen etkinlik adını yaz.');
+                return;
+            }
+
+            const timeVal = timeInput.value || getCurrentTimeHHMM();
+            const planetVal = planetSelect.value || 'mercury';
+
+            appState.timeline.unshift({
+                id: Date.now(),
+                dateKey: getTodayIso(),
+                time: timeVal,
+                planet: planetVal,
+                title: title,
+                mins: 0,
+                isManual: true
+            });
+
+            titleInput.value = '';
+            timeInput.value = getCurrentTimeHHMM();
+            saveAppState();
+            renderTodayTimeline();
+            addStardust(3, 'Zaman izine işlendi');
+        }
+
+        function deleteTimelineEvent(id) {
+            appState.timeline = appState.timeline.filter(item => item.id !== id);
+            saveAppState();
+            renderTodayTimeline();
+        }
+
+        function renderTodayTimeline() {
+            const todayKey = getTodayIso();
+            const todayItems = (appState.timeline || []).filter(item => (item.dateKey || todayKey) === todayKey);
+
+            document.getElementById('timeline-total-badge').textContent = `${todayItems.length} kayıt`;
+            const container = document.getElementById('today-timeline-list');
+
+            if (todayItems.length === 0) {
+                container.innerHTML = `
+                    <div class="rounded-xl border border-[#e5c88c]/10 bg-[#0b0c10]/35 px-4 py-5 text-center font-editorial text-[15px] italic text-[#9ca3af]">
+                        Bugün henüz kayıtlı bir iz yok. Yukarıdan etkinlik ekleyebilir veya Odak Büyüsü ile ilk izini bırakabilirsin.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = todayItems.map(item => {
+                let badgeLabel = '🧘 Sükûnet';
+                let accentColor = '#e5c88c';
+                if (item.planet === 'calm') {
+                    badgeLabel = '🧘 Sükûnet';
+                    accentColor = '#9ae0be';
+                } else {
+                    const p = PLANET_ARCHETYPES.find(pl => pl.id === item.planet);
+                    if (p) {
+                        badgeLabel = `${p.symbol} ${p.name}`;
+                        accentColor = p.color;
+                    }
+                }
+                const durationTag = item.mins && item.mins > 0 ? ` • ${item.mins} dk` : '';
+
+                return `
+                    <div class="flex items-center justify-between gap-3 rounded-xl border border-[#e5c88c]/14 bg-[#0b0c10]/45 px-3.5 py-2.5" style="border-left: 3px solid ${accentColor};">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="rounded-lg border border-[#e5c88c]/18 bg-[#11131a] px-2 py-1 text-[11px] font-medium text-[#e5c88c] shrink-0">
+                                ${escapeHtml(item.time || '--:--')}
+                            </span>
+                            <div class="min-w-0">
+                                <div class="truncate text-[13px] text-[#f3efe6]">${escapeHtml(item.title)}</div>
+                                <div class="text-[11px] text-[#9ca3af]">${badgeLabel}${durationTag}</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteTimelineEvent(${item.id})" class="px-1.5 text-xs text-[#9ca3af] hover:text-[#f3efe6] shrink-0" title="Kaydı sil">×</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =====================================================================
+           7. TAB 1: SÜKÛNET ODASI & GÜNÜN SÖZÜ
+        ===================================================================== */
+        let calmPresetMins = 15;
+        let calmRemainingMs = 15 * 60 * 1000;
+        let calmEndTime = null;
+        let calmInterval = null;
+        let calmStartTimestamp = null;
+
+        function renderCalmDurationPills() {
+            const container = document.getElementById('calm-duration-pills');
+            container.innerHTML = [5, 10, 15, 20].map(m => `
+                <button type="button" onclick="setCalmDuration(${m})" class="pill-btn !px-2.5 !py-1 !text-[11px] ${calmPresetMins === m ? 'active' : ''}">
+                    ${m} dk
+                </button>
+            `).join('');
+        }
+
+        function setCalmDuration(mins) {
+            pauseCalmTimer();
+            calmPresetMins = mins;
+            calmRemainingMs = mins * 60 * 1000;
+            renderCalmDurationPills();
+            updateCalmDisplay();
+        }
+
+        function updateCalmDisplay() {
+            document.getElementById('calm-timer-display').textContent = formatMsToMMSS(calmRemainingMs);
+        }
+
+        function toggleCalmTimer() {
+            if (calmEndTime !== null) {
+                pauseCalmTimer();
+            } else {
+                if (calmRemainingMs <= 0) {
+                    calmRemainingMs = calmPresetMins * 60 * 1000;
+                }
+                calmStartTimestamp = Date.now();
+                calmEndTime = Date.now() + calmRemainingMs;
+                document.getElementById('calm-toggle-btn').innerHTML = '⏸ Duraklat';
+
+                calmInterval = setInterval(() => {
+                    const now = Date.now();
+                    const left = calmEndTime - now;
+                    if (left <= 0) {
+                        calmRemainingMs = 0;
+                        updateCalmDisplay();
+                        finishCalmSession();
+                        return;
+                    }
+                    calmRemainingMs = left;
+                    updateCalmDisplay();
+
+                    const cycleSec = ((now - calmStartTimestamp) / 1000) % 14;
+                    const orb = document.getElementById('calm-orb-wrapper');
+                    const phaseEl = document.getElementById('calm-phase-text');
+                    orb.classList.remove('orb-inhale', 'orb-hold', 'orb-exhale');
+                    if (cycleSec < 4) {
+                        orb.classList.add('orb-inhale');
+                        phaseEl.textContent = 'Nefes Al • 4 sn';
+                    } else if (cycleSec < 8) {
+                        orb.classList.add('orb-hold');
+                        phaseEl.textContent = 'Tut • 4 sn';
+                    } else {
+                        orb.classList.add('orb-exhale');
+                        phaseEl.textContent = 'Bırak • 6 sn';
+                    }
+                }, 250);
+            }
+        }
+
+        function pauseCalmTimer() {
+            if (calmEndTime !== null) {
+                calmRemainingMs = Math.max(0, calmEndTime - Date.now());
+                calmEndTime = null;
+            }
+            clearInterval(calmInterval);
+            calmInterval = null;
+            const orb = document.getElementById('calm-orb-wrapper');
+            orb.classList.remove('orb-inhale', 'orb-hold', 'orb-exhale');
+            document.getElementById('calm-phase-text').textContent = 'Sükûnete Hazır';
+            document.getElementById('calm-toggle-btn').innerHTML = '▶ Başlat';
+        }
+
+        function resetCalmTimer() {
+            pauseCalmTimer();
+            calmRemainingMs = calmPresetMins * 60 * 1000;
+            updateCalmDisplay();
+        }
+
+        function finishCalmSession() {
+            pauseCalmTimer();
+            appState.timeline.unshift({
+                id: Date.now(),
+                dateKey: getTodayIso(),
+                time: getCurrentTimeHHMM(),
+                planet: 'calm',
+                title: `Sükûnet & Zihin Durultma (${calmPresetMins} dk)`,
+                mins: calmPresetMins
+            });
+            calmRemainingMs = calmPresetMins * 60 * 1000;
+            updateCalmDisplay();
+            saveAppState();
+            renderTodayTimeline();
+            addStardust(calmPresetMins, `${calmPresetMins} dk sükûnet tamamlandı`);
+        }
+
+        function getDayOfYearSeed() {
+            const now = new Date();
+            const start = new Date(now.getFullYear(), 0, 0);
+            const diff = now - start;
+            return Math.floor(diff / (1000 * 60 * 60 * 24));
+        }
+
+        function renderDailyQuote() {
+            const idx = (getDayOfYearSeed() + (appState.quoteOffset || 0)) % DAILY_QUOTES.length;
+            const q = DAILY_QUOTES[idx];
+            document.getElementById('daily-quote-theme').textContent = q.theme;
+            document.getElementById('daily-quote-text').textContent = q.text;
+            document.getElementById('daily-quote-author').textContent = `— ${q.author}`;
+        }
+
+        function cycleDailyQuote() {
+            appState.quoteOffset = ((appState.quoteOffset || 0) + 1) % DAILY_QUOTES.length;
+            saveAppState();
+            renderDailyQuote();
+        }
+
+        /* =====================================================================
+           8. DİKKAT SIFIRLAMA MODAL
+        ===================================================================== */
+        let activeProtocolIdx = 0;
+        let protocolEndTime = null;
+        let protocolInterval = null;
+
+        function openScrollBreakerModal() {
+            backToProtocolChoices();
+            document.getElementById('scroll-breaker-modal').classList.remove('hidden');
+        }
+
+        function closeScrollBreakerModal() {
+            clearInterval(protocolInterval);
+            protocolInterval = null;
+            protocolEndTime = null;
+            document.getElementById('scroll-breaker-modal').classList.add('hidden');
+        }
+
+        function backToProtocolChoices() {
+            clearInterval(protocolInterval);
+            protocolInterval = null;
+            protocolEndTime = null;
+            document.getElementById('protocol-choice-list').classList.remove('hidden');
+            document.getElementById('protocol-active-box').classList.add('hidden');
+        }
+
+        function startScrollProtocol(idx) {
+            activeProtocolIdx = idx;
+            const proto = SCROLL_PROTOCOLS[idx];
+            document.getElementById('protocol-choice-list').classList.add('hidden');
+            document.getElementById('protocol-active-box').classList.remove('hidden');
+            document.getElementById('protocol-active-title').textContent = proto.title;
+            document.getElementById('protocol-active-cue').textContent = proto.cues[0];
+
+            const startTs = Date.now();
+            protocolEndTime = startTs + proto.seconds * 1000;
+            document.getElementById('protocol-active-timer').textContent = formatMsToMMSS(proto.seconds * 1000);
+
+            clearInterval(protocolInterval);
+            protocolInterval = setInterval(() => {
+                const now = Date.now();
+                const left = protocolEndTime - now;
+                if (left <= 0) {
+                    completeScrollProtocol();
+                    return;
+                }
+                document.getElementById('protocol-active-timer').textContent = formatMsToMMSS(left);
+                const elapsedSec = Math.floor((now - startTs) / 1000);
+                const cueIdx = Math.floor(elapsedSec / 12) % proto.cues.length;
+                document.getElementById('protocol-active-cue').textContent = proto.cues[cueIdx];
+            }, 250);
+        }
+
+        function completeScrollProtocol() {
+            closeScrollBreakerModal();
+            addStardust(5, 'Dikkat döngüsü kırıldı, zihin sıfırlandı');
+        }
+
+        /* =====================================================================
+           9. TAB 2: SOONPIERA & 14-DAY ANALYTICS
+        ===================================================================== */
+        let soonpieraRecognition = null;
+        let isSoonpieraListening = false;
+        let latestAiCorrection = '';
+
+        function initSoonpieraSpeech() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) return;
+            soonpieraRecognition = new SR();
+            soonpieraRecognition.lang = 'en-US';
+            soonpieraRecognition.interimResults = false;
+
+            soonpieraRecognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                const ta = document.getElementById('soonpiera-textarea');
+                ta.value = (ta.value ? ta.value.trim() + ' ' : '') + transcript;
+                showToast('🎙️ Sesin İngilizce olarak yazıya aktarıldı');
+            };
+            soonpieraRecognition.onend = () => {
+                isSoonpieraListening = false;
+                const btn = document.getElementById('soonpiera-mic-btn');
+                btn.classList.remove('mic-listening');
+                document.getElementById('soonpiera-mic-label').textContent = 'Sesli Konuş';
+            };
+            soonpieraRecognition.onerror = () => {
+                isSoonpieraListening = false;
+                document.getElementById('soonpiera-mic-btn').classList.remove('mic-listening');
+                document.getElementById('soonpiera-mic-label').textContent = 'Sesli Konuş';
+                showToast('Mikrofona erişilemedi; yazarak devam edebilirsin.');
+            };
+        }
+
+        function toggleSoonpieraMic() {
+            if (!soonpieraRecognition) {
+                showToast('Tarayıcın sesli konuşmayı desteklemiyor; metin kutusunu kullanabilirsin.');
+                return;
+            }
+            if (isSoonpieraListening) {
+                soonpieraRecognition.stop();
+            } else {
+                isSoonpieraListening = true;
+                document.getElementById('soonpiera-mic-btn').classList.add('mic-listening');
+                document.getElementById('soonpiera-mic-label').textContent = 'Dinleniyor... (Durdur)';
+                soonpieraRecognition.start();
+            }
+        }
+
+        function polishEnglishLocally(rawText) {
+            let text = rawText.trim();
+            text = text.replace(/\bi\b/g, 'I');
+            text = text.replace(/\bim\b/gi, "I'm");
+            text = text.replace(/\bdont\b/gi, "don't");
+            text = text.replace(/\bcant\b/gi, "can't");
+            text = text.replace(/\bwont\b/gi, "won't");
+            text = text.replace(/\bdidnt\b/gi, "didn't");
+            text = text.replace(/\bi am agree\b/gi, 'I agree');
+            text = text.replace(/\bmore better\b/gi, 'much better');
+            text = text.replace(/\bvery tired\b/gi, 'quite exhausted');
+            text = text.replace(/\bvery good\b/gi, 'truly remarkable');
+            text = text.charAt(0).toUpperCase() + text.slice(1);
+            if (!/[.!?]$/.test(text)) text += '.';
+            return text;
+        }
+
+        async function runSoonpieraAiCheck() {
+            const raw = document.getElementById('soonpiera-textarea').value.trim();
+            if (!raw) {
+                showToast('Önce İngilizce bir cümle yaz veya sesle söyle.');
+                return;
+            }
+
+            const btn = document.getElementById('soonpiera-ai-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span><span>İnceleniyor...</span>';
+
+            const panel = document.getElementById('soonpiera-ai-panel');
+            const correctedEl = document.getElementById('soonpiera-corrected-text');
+            const explEl = document.getElementById('soonpiera-explanation-text');
+
+            try {
+                const apiKey = '';
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+                const prompt = `You are Soonpiera, an encouraging English writing coach. Improve this English text naturally while keeping the user's voice. Respond ONLY in JSON: {"corrected":"...","explanation":"Brief, warm Turkish explanation of improvements"}. Text: "${raw}"`;
+
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: { responseMimeType: 'application/json' }
+                    })
+                });
+                if (!res.ok) throw new Error('Offline fallback');
+                const data = await res.json();
+                const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+                latestAiCorrection = parsed.corrected || polishEnglishLocally(raw);
+                correctedEl.textContent = `“${latestAiCorrection}”`;
+                explEl.textContent = parsed.explanation || 'Cümle akışı ve noktalama doğal İngilizce kullanımına göre düzenlendi.';
+            } catch (e) {
+                latestAiCorrection = polishEnglishLocally(raw);
+                correctedEl.textContent = `“${latestAiCorrection}”`;
+                explEl.textContent = 'Büyük/küçük harf uyumu, kısaltmalar ve doğal kelime seçimi düzenlendi. Dilersen tek tıkla metnine uygulayabilirsin.';
+            }
+
+            panel.classList.remove('hidden');
+            btn.disabled = false;
+            btn.innerHTML = '<span>✨</span><span>Yapay Zekâ ile Düzelt</span>';
+        }
+
+        function applySoonpieraCorrection() {
+            if (!latestAiCorrection) return;
+            document.getElementById('soonpiera-textarea').value = latestAiCorrection;
+            showToast('✓ Düzeltilmiş cümle metin alanına uygulandı');
+        }
+
+        function saveSoonpieraEntry() {
+            const ta = document.getElementById('soonpiera-textarea');
+            const content = ta.value.trim();
+            if (!content) {
+                showToast('Kaydetmek için önce bir düşünce yaz.');
+                return;
+            }
+
+            const now = new Date();
+            const dateLabel = now.toLocaleDateString('tr-TR', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            appState.soonpieraEntries.unshift({
+                id: Date.now(),
+                dateLabel,
+                original: content,
+                corrected: latestAiCorrection && latestAiCorrection !== content ? latestAiCorrection : ''
+            });
+
+            ta.value = '';
+            latestAiCorrection = '';
+            document.getElementById('soonpiera-ai-panel').classList.add('hidden');
+            saveAppState();
+            renderSoonpieraEntries();
+            addStardust(10, 'Soonpiera günlüğüne kaydedildi');
+        }
+
+        function deleteSoonpieraEntry(id) {
+            appState.soonpieraEntries = appState.soonpieraEntries.filter(e => e.id !== id);
+            saveAppState();
+            renderSoonpieraEntries();
+        }
+
+        function renderSoonpieraEntries() {
+            const container = document.getElementById('soonpiera-entries-list');
+            const entries = appState.soonpieraEntries || [];
+            if (entries.length === 0) {
+                container.innerHTML = `<div class="rounded-xl border border-[#e5c88c]/10 bg-[#0b0c10]/35 px-4 py-4 text-center font-editorial text-[15px] italic text-[#9ca3af]">Henüz kayıtlı bir Soonpiera notun yok. İlk İngilizce düşünceni yukarıya yazabilirsin.</div>`;
+                return;
+            }
+
+            container.innerHTML = entries.map(entry => `
+                <div class="rounded-xl border border-[#e5c88c]/14 bg-[#0b0c10]/45 px-4 py-3 space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px] text-[#e5c88c]">
+                        <span>✦ ${escapeHtml(entry.dateLabel)}</span>
+                        <button type="button" onclick="deleteSoonpieraEntry(${entry.id})" class="text-[#9ca3af] hover:text-[#f3efe6]">×</button>
+                    </div>
+                    <p class="font-editorial text-[17px] italic text-[#f3efe6]">“${escapeHtml(entry.original)}”</p>
+                </div>
+            `).join('');
+        }
+
+        function renderStarryChart() {
+            const today = new Date();
+            const todayKey = getTodayIso();
+            const dailyTotals = {};
+
+            (appState.timeline || []).forEach(item => {
+                const dk = item.dateKey || todayKey;
+                dailyTotals[dk] = (dailyTotals[dk] || 0) + (Number(item.mins) || 0);
+            });
+
+            const days = [];
+            let maxMins = 60;
+            for (let i = 13; i >= 0; i--) {
+                const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                const key = `${y}-${m}-${day}`;
+                const mins = dailyTotals[key] || 0;
+                if (mins > maxMins) maxMins = mins;
+                days.push({
+                    key,
+                    label: `${day}.${m}`,
+                    mins
+                });
+            }
+
+            const W = 560;
+            const H = 190;
+            const padL = 34;
+            const padR = 14;
+            const padT = 18;
+            const padB = 28;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+
+            const points = days.map((d, idx) => {
+                const x = padL + (idx / (days.length - 1)) * plotW;
+                const y = padT + plotH - (d.mins / maxMins) * plotH;
+                return { x, y, ...d };
+            });
+
+            const poly = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+            const area = `M ${points[0].x.toFixed(1)},${padT + plotH} ` +
+                points.map(p => `L ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ') +
+                ` L ${points[points.length - 1].x.toFixed(1)},${padT + plotH} Z`;
+
+            const nodes = points.map((p, idx) => `
+                ${idx % 2 === 0 || idx === points.length - 1
+                    ? `<text x="${p.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#9ca3af" font-size="9.5">${p.label}</text>`
+                    : ''}
+                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.mins > 0 ? 4.5 : 3}"
+                    fill="${p.mins > 0 ? '#e5c88c' : '#11131a'}" stroke="#e5c88c" stroke-width="1.6"
+                    class="cursor-pointer"
+                    onmouseover="document.getElementById('chart-hover-readout').textContent='${p.label} • ${p.mins} dk'">
+                    <title>${p.label}: ${p.mins} dk</title>
+                </circle>
+            `).join('');
+
+            document.getElementById('starry-chart-box').innerHTML = `
+                <svg viewBox="0 0 ${W} ${H}" class="w-full overflow-visible">
+                    <defs>
+                        <linearGradient id="starryFill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#e5c88c" stop-opacity="0.28"/>
+                            <stop offset="100%" stop-color="#e5c88c" stop-opacity="0.0"/>
+                        </linearGradient>
+                    </defs>
+                    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(229,200,140,0.14)"/>
+                    <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="rgba(229,200,140,0.08)" stroke-dasharray="3 3"/>
+                    <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" fill="#9ca3af" font-size="9">${(maxMins / 60).toFixed(1)}s</text>
+                    <text x="${padL - 6}" y="${padT + plotH}" text-anchor="end" fill="#9ca3af" font-size="9">0</text>
+                    <path d="${area}" fill="url(#starryFill)"/>
+                    <polyline fill="none" stroke="#e5c88c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>
+                    ${nodes}
+                </svg>
+            `;
+        }
+
+        function renderCompactPlanetDistribution() {
+            const totals = {};
+            PLANET_ARCHETYPES.forEach(p => totals[p.id] = 0);
+
+            (appState.timeline || []).forEach(item => {
+                if (totals.hasOwnProperty(item.planet)) {
+                    totals[item.planet] += (Number(item.mins) || 0);
+                }
+            });
+
+            const container = document.getElementById('compact-planet-list');
+            container.innerHTML = PLANET_ARCHETYPES.map(p => {
+                const mins = totals[p.id] || 0;
+                return `
+                    <div class="flex items-center justify-between py-2.5">
+                        <div class="text-xs text-[#f3efe6]">
+                            <span class="text-[#e5c88c] mr-1.5">${p.symbol}</span>${escapeHtml(p.domain)}
+                        </div>
+                        <div class="text-right leading-tight">
+                            <div class="text-[11px] font-medium text-[#e5c88c]">${p.name}</div>
+                            <div class="text-[11px] text-[#9ca3af]">${mins} dk</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =====================================================================
+           10. TAB 3: KOLEKSİYON
+        ===================================================================== */
+        function renderBazaarBackgrounds() {
+            const grid = document.getElementById('bazaar-backgrounds-grid');
+            grid.innerHTML = BAZAAR_THEMES.map(theme => {
+                const isUnlocked = (appState.unlockedBgThemes || []).includes(theme.id);
+                const isActive = appState.activeBgTheme === theme.id;
+
+                return `
+                    <div class="flex flex-col justify-between rounded-2xl border ${
+                        isActive ? 'border-[#e5c88c]/65 bg-[#161922]' : 'border-[#e5c88c]/14 bg-[#0b0c10]/55'
+                    } p-4 space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between text-[10.5px] tracking-widest uppercase">
+                                ${isUnlocked
+                                    ? `<span class="text-[#e5c88c]">✦ AÇILDI</span><span class="text-[#e5c88c] font-medium">${isActive ? 'Aktif' : ''}</span>`
+                                    : `<span class="text-[#9ca3af]">🔒 MÜHÜRLÜ ESER</span><span class="text-[#e5c88c]">${theme.cost} ✦</span>`
+                                }
+                            </div>
+
+                            ${!isUnlocked ? `
+                                <div class="flex h-20 items-center justify-center rounded-xl border border-[#e5c88c]/10 bg-[#0b0c10]/70 font-cinzel text-sm tracking-[0.25em] text-[#9ca3af]">
+                                    ✦ ? ✦
+                                </div>
+                            ` : ''}
+
+                            <div>
+                                <h3 class="font-cinzel text-sm font-medium leading-snug text-[#f3efe6]">${theme.title}</h3>
+                                <p class="font-editorial mt-2 text-[14.5px] italic leading-relaxed text-[#9ca3af]">
+                                    ${isUnlocked ? theme.desc : `“${theme.desc}”`}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            ${isActive
+                                ? `<button type="button" disabled class="w-full rounded-xl border border-[#e5c88c]/20 bg-[#1c202c] py-2.5 text-xs font-medium text-[#e5c88c]">✓ Kullanımda</button>`
+                                : isUnlocked
+                                    ? `<button type="button" onclick="selectBazaarTheme('${theme.id}')" class="pill-btn w-full py-2.5">Atmosferi Uygula</button>`
+                                    : `<button type="button" onclick="unlockBazaarTheme('${theme.id}', ${theme.cost})" class="pill-btn w-full py-2.5 !text-[#e5c88c]">MüHrü Aç (${theme.cost} ✦)</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function unlockBazaarTheme(id, cost) {
+            if (appState.stardust < cost) {
+                showToast(`Bu mührü açmak için ${cost} ✦ Yıldız Tozu gerekiyor.`);
+                return;
+            }
+            appState.stardust -= cost;
+            appState.unlockedBgThemes.push(id);
+            applyAmbientBackground(id);
+            document.getElementById('stardust-display').textContent = appState.stardust;
+            renderBazaarBackgrounds();
+            showToast('✦ Kozmik arka plan mührü açıldı ve uygulandı!');
+        }
+
+        function selectBazaarTheme(id) {
+            applyAmbientBackground(id);
+            renderBazaarBackgrounds();
+            showToast('✦ Kozmik atmosfer güncellendi');
+        }
+
+        function checkPhilosopherUnlocks(notifyNew) {
+            const totalFocusMins = (appState.timeline || []).reduce((acc, item) => acc + (Number(item.mins) || 0), 0);
+            let newlyUnlocked = null;
+
+            PHILOSOPHER_CARDS.forEach(card => {
+                if (totalFocusMins >= card.unlockThresholdMins && !appState.unlockedPhilosopherIds.includes(card.id)) {
+                    appState.unlockedPhilosopherIds.push(card.id);
+                    newlyUnlocked = card.name;
+                }
+            });
+
+            if (newlyUnlocked && notifyNew) {
+                showToast(`📖 Yeni bilge kartı açıldı: ${newlyUnlocked}`);
+            }
+        }
+
+        function renderPhilosopherCards() {
+            const unlockedIds = appState.unlockedPhilosopherIds || ['hypatia'];
+            document.getElementById('philosopher-progress-label').textContent = `${unlockedIds.length} / 10 KART AÇILDI`;
+
+            const grid = document.getElementById('philosopher-cards-grid');
+            grid.innerHTML = PHILOSOPHER_CARDS.map(card => {
+                const isUnlocked = unlockedIds.includes(card.id);
+                if (isUnlocked) {
+                    return `
+                        <div class="flex flex-col justify-between rounded-2xl border border-[#e5c88c]/28 bg-[#161922] p-5 space-y-4">
+                            <div class="flex items-center justify-between text-[10.5px] tracking-wider">
+                                <span class="text-[#e5c88c] font-medium">${card.planet}</span>
+                                <span class="text-[#9ca3af]">${card.origin}</span>
+                            </div>
+                            <div class="space-y-2.5">
+                                <h3 class="font-cinzel text-base font-medium text-[#f3efe6]">${card.name}</h3>
+                                <p class="font-editorial text-[16.5px] italic leading-relaxed text-[#f3efe6]/90">
+                                    ${card.quote}
+                                </p>
+                            </div>
+                            <div class="text-[10px] tracking-[0.16em] uppercase text-[#e5c88c]/80">✦ MÜHÜRLENDİ</div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="flex flex-col justify-between rounded-2xl border border-[#e5c88c]/10 bg-[#0b0c10]/50 p-5 text-center space-y-4">
+                        <div class="flex items-center justify-between text-[10.5px] tracking-wider text-[#9ca3af]">
+                            <span>🔒 GİZLİ KART</span>
+                            <span>${card.planet}</span>
+                        </div>
+                        <p class="font-editorial py-3 text-[15px] italic leading-relaxed text-[#9ca3af]/80">
+                            Odak Büyüsü oturumlarını tamamladıkça yıldızlardan yeni bir bilge kartı düşer.
+                        </p>
+                        <div class="text-[10px] tracking-[0.18em] uppercase text-[#9ca3af]/65">
+                            KEŞFEDİLMEYİ BEKLİYOR
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =====================================================================
+           11. INITIALIZATION
+        ===================================================================== */
+        function initApp() {
+            loadAppState();
+            applyAmbientBackground(appState.activeBgTheme);
+            initHeaderDate();
+            renderNorthStar();
+            renderHydrationGoblets();
+            renderPlanetSelector();
+            renderDurationPresets();
+            updateFocusTimerDisplay();
+            renderMicroSteps();
+            document.getElementById('manual-event-time').value = getCurrentTimeHHMM();
+            renderTodayTimeline();
+            renderCalmDurationPills();
+            updateCalmDisplay();
+            renderDailyQuote();
+            initSoonpieraSpeech();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
